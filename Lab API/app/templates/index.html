@@ -1,0 +1,34 @@
+<!doctype html> 
+<html lang="ru"> 
+<head> 
+<meta charset="UTF-8"> 
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') 
+}}"> 
+<title>Здания и сооружения</title> 
+</head> 
+<body> 
+  <nav style="position: fixed;">
+    <a href="#table1">Типы зданий</a>
+    <a href="#table2">Страны</a>
+    <a href="#table3">Города</a>
+    <a href="#table4">Здания</a>
+  </nav>
+  <h1> 
+    Самые высокие здания и сооружения 
+  </h1> 
+   {# Import the macros #}
+    {% from 'macros.html' import table %}
+    <div id="table1">
+    {{ table(type_buildings_head, type_buildings_body) }}
+    </div>
+    <div id="table2">
+    {{ table(country_head, country_body) }}
+    </div>
+    <div id="table3">
+    {{ table(city_head, city_body) }}
+    </div>
+    <div id="table4">
+    {{ table(building_head, building_body) }}
+    </div>
+</body> 
+</html> 
